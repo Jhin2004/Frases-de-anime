@@ -1,0 +1,434 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fondo principal */
+body {
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    background: linear-gradient(135deg, 
+        #667eea 0%, 
+        #764ba2 50%,
+        #f093fb 100%);
+}
+
+/* Overlay dorado */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(255, 215, 0, 0.4) 0%, 
+        rgba(255, 140, 0, 0.4) 50%,
+        rgba(255, 69, 0, 0.3) 100%);
+    z-index: -1;
+}
+
+/* Contenido principal */
+.content {
+    text-align: center;
+    color: white;
+    z-index: 1;
+    max-width: 1000px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeIn 2s ease-out;
+}
+
+/* Título */
+.title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ffd700, #ff8c00, #ff4500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+/* Sección de personajes */
+.characters-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.character-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    min-width: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.character-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.character-card:hover::before {
+    left: 100%;
+}
+
+.character-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: rgba(255, 215, 0, 0.8);
+    box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+}
+
+.character-avatar h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #ffd700;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.character-avatar p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-style: italic;
+}
+
+/* Sección de frase */
+.phrase-section {
+    display: none;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+
+.phrase-section.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Información del personaje */
+.character-info {
+    margin-bottom: 30px;
+}
+
+.character-info h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #ffd700;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.character-info p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-style: italic;
+}
+
+/* Texto de la frase */
+.phrase-text {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 30px;
+    border-radius: 20px;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    font-weight: 400;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.phrase-text::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 4rem;
+    color: rgba(255, 107, 157, 0.3);
+    font-family: serif;
+}
+
+/* Botón volver */
+.back-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    font-family: 'Quicksand', sans-serif;
+    margin-top: 20px;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.back-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes typewriter {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    0%, 50% {
+        border-color: transparent;
+    }
+    51%, 100% {
+        border-color: #ffd700;
+    }
+}
+
+/* Efecto de escritura */
+.typewriter {
+    overflow: hidden;
+    border-right: 3px solid #ffd700;
+    white-space: nowrap;
+    animation: typewriter 3s steps(60, end), blink 0.75s step-end infinite;
+}
+
+/* Interacciones únicas por personaje */
+.phrase-text.escanor {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.1));
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    animation: escanorGlow 2s ease-in-out infinite;
+}
+
+.phrase-text.meliodas {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    animation: meliodasPulse 3s ease-in-out infinite;
+}
+
+.phrase-text.subaru-natsuki {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(255, 69, 0, 0.1));
+    border: 2px solid rgba(255, 107, 157, 0.3);
+    animation: subaruGlow 2.5s ease-in-out infinite;
+}
+
+.phrase-text.personaje-4 {
+    background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(75, 0, 130, 0.1));
+    border: 2px solid rgba(138, 43, 226, 0.3);
+    animation: personaje4Glow 2.5s ease-in-out infinite;
+}
+
+.phrase-text.personaje-5 {
+    background: linear-gradient(135deg, rgba(0, 255, 127, 0.1), rgba(34, 139, 34, 0.1));
+    border: 2px solid rgba(0, 255, 127, 0.3);
+    animation: personaje5Glow 2.5s ease-in-out infinite;
+}
+
+.phrase-text.personaje-6 {
+    background: linear-gradient(135deg, rgba(255, 165, 0, 0.1), rgba(255, 69, 0, 0.1));
+    border: 2px solid rgba(255, 165, 0, 0.3);
+    animation: personaje6Glow 2.5s ease-in-out infinite;
+}
+
+.phrase-text.ban {
+    background: linear-gradient(135deg, rgba(255, 20, 147, 0.1), rgba(199, 21, 133, 0.1));
+    border: 2px solid rgba(255, 20, 147, 0.3);
+    animation: banGlow 2.5s ease-in-out infinite;
+}
+
+.phrase-text.kakashi-hatake {
+    background: linear-gradient(135deg, rgba(128, 128, 128, 0.1), rgba(64, 64, 64, 0.1));
+    border: 2px solid rgba(128, 128, 128, 0.3);
+    animation: kakashiHatakeGlow 2.5s ease-in-out infinite;
+}
+
+.phrase-text.inuyasha {
+    background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 69, 0, 0.1));
+    border: 2px solid rgba(255, 140, 0, 0.3);
+    animation: inuyashaGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes escanorGlow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+    }
+}
+
+@keyframes meliodasPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@keyframes subaruGlow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+    }
+}
+
+@keyframes personaje4Glow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+    }
+}
+
+@keyframes personaje5Glow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(0, 255, 127, 0.5);
+    }
+}
+
+@keyframes personaje6Glow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(255, 165, 0, 0.5);
+    }
+}
+
+@keyframes banGlow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+    }
+}
+
+@keyframes kakashiHatakeGlow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(128, 128, 128, 0.5);
+    }
+}
+
+@keyframes inuyashaGlow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 30px rgba(255, 140, 0, 0.5);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .character-info h2 {
+        font-size: 2rem;
+    }
+    
+    .phrase-text {
+        font-size: 1.2rem;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .character-info h2 {
+        font-size: 1.8rem;
+    }
+    
+    .phrase-text {
+        font-size: 1.1rem;
+        padding: 15px;
+    }
+} 
